@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Каталог фильмов</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <h1 class="page__title">Каталог фильмов</h1>
+
+    <div class="toolbar">
+      <div class="search">
+        <img class="search__icon" src="images/search.svg" alt="">
+        <input class="search__input" id="search-input" type="text" placeholder="Поиск по каталогу">
+      </div>
+      <button class="toolbar__filter icon-button" id="filter-button" type="button" title="Показать только избранное">
+        <img src="images/favorite.svg" alt="Показать только избранное">
+      </button>
+      <button class="toolbar__add icon-button" id="add-button" type="button" title="Добавить фильм">
+        <img src="images/add.svg" alt="Добавить фильм">
+      </button>
+    </div>
+
+    <div class="page__grid" id="movie-grid"></div>
+
+    <p class="page__empty" id="empty-hint" hidden>В каталоге пока нет фильмов</p>
+
+    <template id="movie-card-template">
+      <article class="card">
+        <div class="card__cover">
+          <button class="card__favorite" type="button">
+            <img src="images/favorite.svg" alt="Добавить в избранное">
+          </button>
+        </div>
+        <div class="card__body">
+          <h2 class="card__title"></h2>
+          <p class="card__description"></p>
+          <p class="card__meta"><span class="card__meta-label">Год:</span><span class="card__year"></span></p>
+          <p class="card__meta"><span class="card__meta-label">Режиссёр:</span><span class="card__director"></span></p>
+          <p class="card__meta"><span class="card__meta-label">Жанр:</span><span class="card__genre"></span></p>
+          <div class="card__actions">
+            <button class="card__edit icon-button icon-button_size_s" type="button" title="Изменить карточку">
+              <img src="images/edit.svg" alt="Изменить карточку">
+            </button>
+            <button class="card__delete icon-button icon-button_size_s" type="button" title="Удалить фильм">
+              <img src="images/close.svg" alt="Удалить фильм">
+            </button>
+          </div>
+        </div>
+      </article>
+    </template>
+  </main>
+
+  <div class="modal" id="movie-modal">
+    <div class="modal__content">
+      <h2 class="modal__title" id="modal-title">Добавить фильм</h2>
+      <form class="form" id="movie-form">
+        <div class="form__field">
+          <label class="form__label" for="film-title">Название</label>
+          <input class="form__input" id="film-title" name="title" type="text" maxlength="40" placeholder="Название фильма" required>
+        </div>
+        <div class="form__field">
+          <label class="form__label" for="film-description">Краткое описание</label>
+          <textarea class="form__input form__input_textarea" id="film-description" name="description" rows="2" maxlength="60" placeholder="Краткое описание фильма" required></textarea>
+        </div>
+        <div class="form__field">
+          <label class="form__label" for="film-year">Год выхода</label>
+          <input class="form__input" id="film-year" name="year" type="text" inputmode="numeric" maxlength="4" placeholder="2024" required>
+        </div>
+        <div class="form__field">
+          <label class="form__label" for="film-director">Режиссёр</label>
+          <input class="form__input" id="film-director" name="director" type="text" maxlength="40" placeholder="Имя режиссёра" required>
+        </div>
+        <div class="form__field">
+          <label class="form__label" for="film-genre">Жанр</label>
+          <select class="form__input" id="film-genre" name="genre" required>
+            <option value="драма">драма</option>
+            <option value="комедия">комедия</option>
+            <option value="боевик">боевик</option>
+            <option value="триллер">триллер</option>
+            <option value="ужасы">ужасы</option>
+            <option value="фантастика">фантастика</option>
+            <option value="фэнтези">фэнтези</option>
+            <option value="детектив">детектив</option>
+            <option value="приключения">приключения</option>
+            <option value="мелодрама">мелодрама</option>
+          </select>
+        </div>
+        <div class="form__field">
+          <label class="form__label" for="film-cover">Обложка</label>
+          <input class="form__input form__input_type_file" id="film-cover" name="cover" type="file" accept="image/*">
+        </div>
+        <div class="form__actions">
+          <button class="form__button form__button_type_cancel" id="modal-cancel" type="button">Отменить</button>
+          <button class="form__button" type="submit">Сохранить</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
